@@ -1,0 +1,18 @@
+node_modules
+.next
+.env
+.env.local
+data/*.db
+data/*.db-*
+packages/sdk/dist
+apps/console/public/sdk/keel.js
+test-results
+playwright-report
+output
+*.log
+# Local demo databases and artifacts.
+data/demo/
+data/demo-backups/
+data/demo-recorded-run/
+*.tsbuildinfo
+demo/

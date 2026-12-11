@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #f4f5f7;
+  --color-panel: #ffffff;
+  --color-ink: #15191f;
+  --color-ink-2: #4b5360;
+  --color-ink-3: #7a828f;
+  --color-line: #e2e5e9;
+  --color-line-2: #eef0f2;
+  --color-brand: #1f4e5f;
+  --color-brand-soft: #e6eef0;
+  --color-control: #2a78d6;
+  --color-treatment: #eb6834;
+  --color-aqua: #1baf7a;
+  --color-good: #0ca30c;
+  --color-good-ink: #0b6b0b;
+  --color-warn: #fab219;
+  --color-warn-ink: #8a5a00;
+  --color-serious: #ec835a;
+  --color-serious-ink: #9a3f1b;
+  --color-critical: #d03b3b;
+  --color-critical-ink: #a32727;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-control);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.prompt-text {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Evidence anchors: clicking an M/T/B chip in a diagnosis highlights that timeline item. */
+li[id^='ref-'] {
+  scroll-margin-top: 96px;
+}
+li[id^='ref-']:target > .evidence-body {
+  outline: 2px solid var(--color-treatment);
+  outline-offset: 3px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-treatment) 6%, transparent);
+}
+
+/* Recorded mode is read-only: hide every control that would change data (the API refuses writes too). */
+.recorded [data-action] {
+  display: none !important;
+}
